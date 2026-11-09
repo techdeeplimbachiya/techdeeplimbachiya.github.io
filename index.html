@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deep Limbachiya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   THEME — dark only: charcoal, off-white edges, yellow accent
+   (--ink = text + borders + hard shadows, --dark = text on yellow)
+   ========================================================= */
+:root{
+  color-scheme:dark;
+  --paper:#111111; --paper-2:#181818; --card:#1d1d1d;
+  --ink:#ece9e2; --dark:#141414; --muted:#a3a19c; --soft:#5c5b58; --line:#2c2c2c;
+  --yellow:#f7c51e;
+  --frame:#0a99ff;                 /* build-animation selection blue */
+  --shadow:4px 4px 0 var(--ink);
+  --radius:14px; --max:1000px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.55;overflow-x:hidden;position:relative}
+a{color:inherit;text-decoration:none}
+b,strong{font-weight:700}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 16px}
+section{padding:96px 0;border-top:2px solid var(--ink)}
+section.alt{background:var(--paper-2)}
+
+/* faint graph-paper grid behind the hero */
+.grid-bg{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;background-position:-1px -1px}
+
+/* eyebrow label with a rule after it */
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.eyebrow::after{content:"";height:1px;width:240px;max-width:40vw;background:var(--soft)}
+h2{font-size:clamp(28px,4vw,38px);font-weight:700;line-height:1.1;margin-bottom:12px}
+.sub{color:var(--muted);margin-bottom:40px}
+
+/* pill buttons with hard offset shadow */
+.pill{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:999px;padding:8px 16px;background:var(--card);font-weight:500;font-size:14px;box-shadow:2px 2px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.pill:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.pill .dot{width:24px;height:24px;border-radius:50%;background:var(--yellow);color:var(--dark);display:grid;place-items:center;font-size:13px}
+.pill.y{background:var(--yellow);color:var(--dark)}
+
+/* ---------- nav ---------- */
+nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:2px solid var(--ink)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;max-width:1240px}
+.logo{width:40px;height:40px;border:2px solid var(--ink);border-radius:8px;background:var(--yellow);color:var(--dark);display:grid;place-items:center;font-weight:700;box-shadow:2px 2px 0 var(--ink)}
+.links{display:flex;gap:26px;align-items:center;font-size:15px}
+.links a:not(.pill):hover{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:3px}
+
+/* ---------- hero ---------- */
+.hero{padding:40px 0 90px;border-top:0;position:relative;overflow:hidden}
+.hero .glow{position:absolute;right:15%;top:-80px;width:320px;height:320px;border-radius:50%;background:radial-gradient(var(--yellow),transparent 70%);opacity:.18;pointer-events:none}
+.name{font-size:clamp(64px,13vw,160px);font-weight:700;line-height:.86;letter-spacing:-.04em;text-transform:uppercase;margin:10px 0 28px}
+.name span{display:block}
+.tagline{font-size:clamp(26px,3.6vw,44px);font-weight:500;line-height:1.15;max-width:760px;margin-bottom:36px}
+.ctas{display:flex;gap:14px;flex-wrap:wrap}
+
+/* ---------- about ---------- */
+.about{display:grid;grid-template-columns:1fr 320px;gap:56px;align-items:end}
+.facts{display:grid;gap:14px}
+.facts div{display:flex;flex-direction:column;font-weight:500;font-size:17px}
+.facts span{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:400}
+.about h2{font-size:clamp(36px,5vw,56px)}
+.about p{color:var(--muted);margin-bottom:16px;max-width:520px}
+
+/* ---------- toolbox ---------- */
+.tbrow{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:18px 0;border-top:1px solid var(--line);align-items:center}
+.tbrow:last-child{border-bottom:1px solid var(--line)}
+.tbrow .k{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:14px}
+.chip i{width:20px;height:20px;border-radius:4px;background:var(--ink);color:var(--dark);font-style:normal;font-size:10px;font-weight:700;display:grid;place-items:center}
+
+/* ---------- experience: list + detail card ---------- */
+.exp{display:grid;grid-template-columns:260px 1fr;gap:48px;align-items:start}
+.exp-list{position:sticky;top:90px;display:flex;flex-direction:column;gap:4px}
+.exp-list button{all:unset;cursor:pointer;display:grid;grid-template-columns:18px 1fr;gap:10px;padding:10px 12px;border-radius:8px}
+.exp-list button .o{width:10px;height:10px;border:1.5px solid var(--soft);border-radius:50%;margin-top:7px}
+.exp-list button strong{font-weight:500;display:block}
+.exp-list button small{color:var(--muted);font-size:12px}
+.exp-list button.on{background:var(--paper-2)}
+.exp-list button.on .o{background:var(--yellow);border-color:var(--ink)}
+.panel{display:none;background:var(--card);border:2px solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px}
+.panel.on{display:block}
+.panel .when{font-size:14px;font-weight:700}.panel .when span{font-weight:400;color:var(--muted);margin-left:6px}
+.panel .what{color:var(--muted);margin:14px 0}
+.panel ul{list-style:none;display:grid;gap:12px;margin-bottom:18px}
+.panel li{padding-left:20px;position:relative;color:var(--ink)}
+.panel li::before{content:"";position:absolute;left:0;top:8px;width:8px;height:8px;background:var(--yellow);border:1px solid var(--ink)}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag{border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-size:12px;color:var(--muted);background:var(--card)}
+
+/* ---------- work ---------- */
+.proj{border-top:1px solid var(--line);padding:32px 0;max-width:720px}
+.proj:last-child{border-bottom:1px solid var(--line)}
+.pts{list-style:none;display:grid;gap:8px;margin:4px 0 16px}
+.pts li{padding-left:18px;position:relative;color:var(--muted)}
+.pts li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;background:var(--yellow)}
+.shot{aspect-ratio:16/10;border:2px solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow);background:#0a0a0a;padding:14px}
+.shot div{height:100%;border-radius:6px;background:linear-gradient(135deg,#262626,#151515);display:grid;place-items:center;color:var(--yellow);font-size:clamp(22px,3vw,34px);font-weight:700;text-align:center;line-height:1.1}
+.proj .meta{font-size:12px;color:var(--muted);margin-bottom:6px}
+.proj h3{font-size:clamp(34px,4vw,46px);line-height:1;margin-bottom:8px}
+.proj .q{font-size:18px;margin-bottom:10px}
+.proj p{color:var(--muted);margin-bottom:16px}
+.proj .tags{margin-bottom:20px}
+
+/* ---------- education ---------- */
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.box{background:var(--card);border:2px solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.box h3{font-size:20px}.box p{color:var(--muted);font-size:14px;margin-top:4px}
+
+/* ---------- contact ---------- */
+.contact h2{font-size:clamp(48px,8vw,96px);line-height:.95;letter-spacing:-.03em;margin-bottom:22px}
+.contact .sub{max-width:440px;margin-bottom:28px}
+.email{display:inline-block;font-size:clamp(20px,3vw,30px);font-weight:500;border-bottom:3px solid var(--yellow);margin-bottom:28px}
+footer{border-top:2px solid var(--ink);padding:28px 0 110px;font-size:13px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (max-width:820px){
+  .links a:not(.pill){display:none}
+  .about,.exp,.proj,.edu{grid-template-columns:1fr}
+  .exp-list{position:static}
+  .tbrow{grid-template-columns:1fr;gap:10px}
+}
+
+/* =========================================================
+   BUILD ANIMATION — cursors, frames, typing
+   ========================================================= */
+#layer{position:absolute;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.pre{opacity:0;transform:scale(.97)}
+.shown{opacity:1;transform:none;transition:opacity .35s ease,transform .35s ease}
+.gh{visibility:hidden}
+.typing .ty::after{content:"";display:inline-block;width:2px;height:.9em;background:var(--frame);margin-left:1px;vertical-align:-.08em;animation:blink .6s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.cur{position:absolute;left:0;top:0;width:20px;height:20px;transition:opacity .4s;will-change:transform}
+.cur svg{display:block;filter:drop-shadow(1px 2px 2px rgba(0,0,0,.7))}
+.frame{position:absolute;border:1px solid var(--frame);transition:width .28s ease,height .28s ease,opacity .3s}
+.frame::before,.frame::after{content:"";position:absolute;width:6px;height:6px;background:#fff;border:1px solid var(--frame)}
+.frame::before{left:-4px;top:-4px}.frame::after{right:-4px;bottom:-4px}
+.frame .tag2{position:absolute;left:50%;top:calc(100% + 4px);transform:translateX(-50%);background:var(--frame);color:#fff;font-size:10px;padding:1px 5px;border-radius:3px;white-space:nowrap;font-family:ui-monospace,monospace}
+#status{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;display:flex;gap:12px;align-items:center;background:var(--card);border:2px solid var(--ink);border-radius:999px;padding:8px 14px;font-size:12px;color:var(--muted);box-shadow:var(--shadow);white-space:nowrap}
+#status .dots{display:flex}
+#status .dots i{width:10px;height:10px;border-radius:50%;margin-left:-3px;border:1.5px solid var(--paper)}
+#status .bar{width:80px;height:4px;background:var(--paper-2);border-radius:3px;overflow:hidden}
+#status .bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .2s}
+#status b{color:var(--ink)}
+#status button{background:var(--yellow);color:var(--dark);border:1.5px solid var(--ink);border-radius:999px;padding:3px 10px;font:inherit;font-size:11px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<!-- Every element with the `b` attribute is "built" by a cursor.
+     Plain-text elements type in; anything with children fades in as a box. -->
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="logo" b>DL</a>
+    <div class="links">
+      <a href="#about" b>About</a><a href="#experience" b>Experience</a>
+      <a href="#projects" b>Projects</a><a href="#skills" b>Skills</a>
+      <a href="#contact" class="pill" b>Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero grid-bg" id="top">
+  <div class="glow"></div>
+  <div class="wrap">
+    <div class="eyebrow" b>Bridgeport, CT</div>
+    <h1 class="name"><span b>Deep</span><span b>Limbachiya</span></h1>
+    <p class="tagline" b>Software engineer and <b>Unity developer</b>, finishing an MS in Computer Science.</p>
+    <div class="ctas">
+      <a href="#experience" class="pill" b>See my work <span class="dot">→</span></a>
+      <a href="https://github.com/techdeeplimbachiya" target="_blank" class="pill" b>GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/tech-deep-limbachiya/" target="_blank" class="pill" b>LinkedIn ↗</a>
+    </div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <div class="eyebrow" b>About</div>
+      <h2 b>Hi there!</h2>
+      <p b>I'm Deep, an MS Computer Science student at the University of Bridgeport, graduating in December 2026.</p>
+      <p b>I spent two and a half years as a Unity developer intern, building a Virtual Science Lab and optimizing three Unity games.</p>
+      <p b>I'm looking for full-time software engineering roles, on-site, hybrid or remote.</p>
+    </div>
+    <div class="box facts" b>
+      <div><span>Degree</span>MS Computer Science</div>
+      <div><span>GPA</span>3.5 / 4.0</div>
+      <div><span>Graduating</span>December 2026</div>
+      <div><span>Strongest in</span>Unity &amp; C# (3 yrs)</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE: list on the left switches the card on the right -->
+<section id="experience" class="alt">
+  <div class="wrap exp">
+    <div>
+      <div class="eyebrow" b>Experience</div>
+      <h2 b style="margin-bottom:24px">Where I've been</h2>
+      <div class="exp-list">
+        <button class="on" data-p="p1" b><span class="o"></span><span><strong>Commuter Representative</strong><small>Jan 2026 – Present</small></span></button>
+        <button data-p="p2" b><span class="o"></span><span><strong>Unity Developer Intern</strong><small>Ciencias · 2022–2024</small></span></button>
+      </div>
+    </div>
+    <div>
+      <article class="panel on" id="p1" b>
+        <div class="when">Jan 2026 – Present <span>Bridgeport, CT</span></div>
+        <p class="what">Commuter Representative, University of Bridgeport.</p>
+        <ul>
+          <li>Represent <b>250+ commuter students</b>, gathering feedback and advocating with university administration for better campus resources.</li>
+          <li>Work with 10+ student leaders to organize events for <b>500+ attendees</b>, raising engagement by <b>23%</b> through social media campaigns built with React.</li>
+          <li>Manage a <b>$2K budget</b>, tracking funds in a SQL database for transparent reporting.</li>
+        </ul>
+        <div class="tags"><span class="tag">Leadership</span><span class="tag">React</span><span class="tag">SQL</span></div>
+      </article>
+      <article class="panel" id="p2">
+        <div class="when">Jan 2022 – Jun 2024 <span>Gujarat, India</span></div>
+        <p class="what">Unity Developer Intern at Ciencias, on a four-person team.</p>
+        <ul>
+          <li>Developed a fully interactive <b>Virtual Science Lab</b> in Unity where users handle lab instruments, specimens and equipment in a 3D environment.</li>
+          <li>Designed end-to-end experiment workflows for <b>biology</b> (microscopy, dissection models, cell observation) and <b>physics</b> (pendulum, optics, circuit building).</li>
+          <li>Optimized scripts and assets across <b>three Unity games</b>, raising frame rates by <b>30%</b> and cutting asset load times by <b>20%</b> in internal testing; the techniques were adopted company-wide.</li>
+          <li>Fixed memory leaks, garbage-collection spikes and latency issues for smooth gameplay across platforms.</li>
+          <li>Built 3D interactive environments with Unity, C# and Blender, including AI behavior and feedback systems.</li>
+          <li>Worked in Agile sprints with code reviews, from feature planning through testing and documentation.</li>
+        </ul>
+        <div class="tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Blender</span><span class="tag">Agile</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="eyebrow" b>Projects</div>
+    <h2 b>Things I've built</h2>
+    <p class="sub" b>Solo projects from my degrees.</p>
+
+    <div class="proj">
+      <div class="meta" b>01 · Jan – Mar 2024 · VR</div>
+      <h3 b>Virtual Interior Design</h3>
+      <p class="q" b>Walk through a 3D house in VR and redesign its interior.</p>
+      <ul class="pts" b>
+        <li>VR app where users change furniture, materials, colors, lighting and object placement.</li>
+        <li>Modeled and optimized scenes in Blender and Unity; low-poly models cut draw calls for smooth VR performance.</li>
+        <li>Set up VR movement and tracking with the XR Interaction Toolkit.</li>
+      </ul>
+      <div class="tags" b><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Blender</span><span class="tag">XR Interaction Toolkit</span></div>
+    </div>
+
+    <div class="proj">
+      <div class="meta" b>02 · Jan 2023 – Apr 2024 · Web</div>
+      <h3 b>E-Learning Website</h3>
+      <p class="q" b>A course platform for students and instructors.</p>
+      <ul class="pts" b>
+        <li>User registration, login, course search and secure access to course materials.</li>
+        <li>Dashboards with enrollment and progress tracking, plus separate instructor and student access.</li>
+        <li>Instructors can upload videos, documents and assignments.</li>
+      </ul>
+      <div class="tags" b><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">PHP</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="alt">
+  <div class="wrap">
+    <div class="eyebrow" b>Skills</div>
+    <h2 b>What I build with</h2>
+    <div style="margin-top:32px">
+      <div class="tbrow" b><div class="k">Expert</div><div class="chips"><span class="chip">Unity</span><span class="chip">C#</span></div></div>
+      <div class="tbrow" b><div class="k">Languages</div><div class="chips"><span class="chip">Python</span><span class="chip">Java</span><span class="chip">C</span><span class="chip">C++</span><span class="chip">PHP</span><span class="chip">SQL</span></div></div>
+      <div class="tbrow" b><div class="k">Web</div><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">React</span><span class="chip">Node.js</span></div></div>
+      <div class="tbrow" b><div class="k">Tools</div><div class="chips"><span class="chip">Blender</span><span class="chip">XR Interaction Toolkit</span><span class="chip">Git</span><span class="chip">VS Code</span></div></div>
+      <div class="tbrow" b><div class="k">AI / ML</div><div class="chips"><span class="chip">Machine Learning</span><span class="chip">LLMs &amp; prompt engineering</span></div></div>
+      <div class="tbrow" b><div class="k">Familiar with</div><div class="chips"><span class="chip">TypeScript</span><span class="chip">Go</span><span class="chip">Rust</span><span class="chip">R</span><span class="chip">Bash</span><span class="chip">AWS</span><span class="chip">Flask</span><span class="chip">Laravel</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION & CERTIFICATIONS -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow" b>Education</div>
+    <h2 b style="margin-bottom:28px">Degrees &amp; certifications</h2>
+    <div class="edu">
+      <div class="box" b><h3>MS Computer Science</h3><p>University of Bridgeport · Jan 2025 – Dec 2026 · GPA 3.5</p></div>
+      <div class="box" b><h3>Bachelor of Computer Applications</h3><p>Silver Oak University, Gujarat · 2021 – 2024 · GPA 3.5</p></div>
+      <div class="box" b><h3>Building Customized LLMs with OpenAI</h3><p>Columbia University · 2026</p></div>
+      <div class="box" b><h3>Prompt Engineering Programming with OpenAI</h3><p>Columbia University · 2026</p></div>
+      <div class="box" b><h3>AWS Cloud &amp; Machine Learning</h3><p>In progress</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="alt contact grid-bg">
+  <div class="wrap">
+    <h2><span b>Let's build</span><br><span b>something.</span></h2>
+    <p class="sub" b>Open to full-time software engineering roles. Email is the fastest way to reach me.</p>
+    <a href="mailto:deepml2003@gmail.com" class="email" b>deepml2003@gmail.com</a>
+    <div class="ctas">
+      <a href="https://github.com/techdeeplimbachiya" target="_blank" class="pill" b>GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/tech-deep-limbachiya/" target="_blank" class="pill y" b>LinkedIn ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span b>Deep Limbachiya · Bridgeport, CT</span><a href="#top" b>Back to top ↑</a></div></footer>
+
+
+<div id="layer"></div>
+
+<script>
+/* ---------- experience tabs ---------- */
+document.querySelectorAll('.exp-list button').forEach(btn => btn.onclick = () => {
+  document.querySelectorAll('.exp-list button,.panel').forEach(e => e.classList.remove('on'));
+  btn.classList.add('on'); document.getElementById(btn.dataset.p).classList.add('on');
+});
+
+/* =========================================================
+   MULTI-CURSOR BUILDER — builds only what is on screen
+   - Only what's on screen gets built; the rest waits until you scroll to it.
+   - While nothing is building, the cursors swarm after your mouse.
+   ========================================================= */
+const AGENTS = 6;                           // how many cursors
+const COLORS = ['#f7c51e','#ff7a59','#3aa0ff','#9b6bff','#2fcf8f','#ff5fa2'];
+const layer  = document.getElementById('layer');
+const status = document.getElementById('status');
+const items  = [...document.querySelectorAll('[b]')];
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+items.forEach(el => { if (!el.children.length && el.textContent.trim()) el.dataset.t = el.textContent; });
+
+let gen = 0, done = 0, queue = [], cursors = [], built = new Set(), observer;
+const mouse = { x: innerWidth / 2, y: innerHeight / 2 };            // viewport coords
+addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+
+function pagePos(el){ const r = el.getBoundingClientRect(); return {x:r.left+scrollX, y:r.top+scrollY, w:r.width, h:r.height}; }
+function hideAll(){
+  items.forEach(el => {
+    el.classList.remove('shown','typing');
+    if (el.dataset.t) el.innerHTML = `<span class="ty"></span><span class="gh">${esc(el.dataset.t)}</span>`;
+    else el.classList.add('pre');
+  });
+}
+function reveal(el){ el.classList.remove('pre','typing'); if (el.dataset.t) el.textContent = el.dataset.t; else el.classList.add('shown'); }
+
+/* ---------- cursors: one rAF loop eases each toward its target ---------- */
+function makeCursor(i){
+  const el = document.createElement('div'); el.className = 'cur';
+  el.innerHTML = `<svg width="20" height="20" viewBox="0 0 18 18"><path d="M1 1l15 6.5-6.5 1.8L7.5 16z" fill="${COLORS[i%COLORS.length]}" stroke="#141414" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
+  layer.appendChild(el);
+  const a = (i / AGENTS) * Math.PI * 2;
+  return { el, busy:false, x: mouse.x + scrollX, y: mouse.y + scrollY, tx:0, ty:0,
+           ox: Math.cos(a) * (28 + i*6), oy: Math.sin(a) * (22 + i*5),   // spot in the swarm
+           lag: 0.05 + i * 0.018, phase: Math.random() * 6 };
+}
+function tick(t){
+  for (const c of cursors){
+    if (!c.busy){                                    // idle → trail the user's pointer
+      c.tx = mouse.x + scrollX + c.ox + Math.sin(t/600 + c.phase) * 8 + 14;
+      c.ty = mouse.y + scrollY + c.oy + Math.cos(t/700 + c.phase) * 8 + 14;
+    }
+    const k = c.busy ? 0.16 : c.lag;
+    c.x += (c.tx - c.x) * k; c.y += (c.ty - c.y) * k;
+    c.el.style.transform = `translate(${c.x}px,${c.y}px)`;
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+/* ---------- status pill ---------- */
+function renderStatus(){
+  if (!status) return;                 // status pill removed; add <div id="status"></div> back to show it
+  const total = items.length, building = cursors.some(c => c.busy);
+  const dots = COLORS.slice(0,5).map(c=>`<i style="background:${c}"></i>`).join('');
+  if (done >= total){
+    status.innerHTML = `<span>Page built by <b>${AGENTS}</b> agents</span><button onclick="run()">Replay</button><button onclick="status.remove()">✕</button>`;
+  } else {
+    status.innerHTML = `<span class="dots">${dots}</span><span><b>${AGENTS}</b> agents ${building ? 'building' : '· following you'}</span><span><b>${done}</b> / ${total} layers</span><span class="bar"><i style="width:${done/total*100}%"></i></span><button onclick="skip()">Skip</button>`;
+  }
+}
+
+/* ---------- build one element ---------- */
+async function build(el, c, g){
+  const p = pagePos(el);
+  if (!p.w && !p.h){ reveal(el); done++; return; }   // hidden (e.g. inactive tab)
+  c.tx = p.x - 4; c.ty = p.y - 4;
+  await sleep(420); if (g !== gen) return;
+
+  const f = document.createElement('div'); f.className = 'frame';
+  f.style.cssText = `left:${p.x}px;top:${p.y}px;width:0;height:0`;
+  f.innerHTML = `<span class="tag2">${Math.round(p.w)} × ${Math.round(p.h)}</span>`;
+  layer.appendChild(f);
+  requestAnimationFrame(() => { f.style.width = p.w+'px'; f.style.height = p.h+'px'; });
+  c.tx = p.x + p.w - 6; c.ty = p.y + p.h - 6;
+  await sleep(280); if (g !== gen) return;
+
+  if (el.dataset.t){                                 // type text in
+    const text = el.dataset.t, ty = el.querySelector('.ty'), gh = el.querySelector('.gh');
+    if (!ty) return;
+    el.classList.add('typing');
+    const step = Math.max(1, Math.ceil(text.length / 40));
+    for (let i = step; i <= text.length + step - 1; i += step){
+      const n = Math.min(i, text.length);
+      ty.textContent = text.slice(0, n); gh.textContent = text.slice(n);
+      await sleep(28); if (g !== gen) return;
+    }
+  }
+  reveal(el);
+  await sleep(el.dataset.t ? 0 : 220); if (g !== gen) return;
+  f.style.opacity = 0; setTimeout(() => f.remove(), 300);
+  done++; renderStatus();
+}
+
+/* each agent: grab work from the queue, otherwise go back to following you */
+async function agent(c, g){
+  while (g === gen){
+    if (queue.length){ const el = queue.shift(); built.add(el); observer?.unobserve(el); c.busy = true; renderStatus(); await build(el, c, g); }
+    else { if (c.busy){ c.busy = false; renderStatus(); } await sleep(120); }
+  }
+}
+
+/* Only elements actually on screen get built. An element joins the queue once
+   at least half of it is visible, and leaves the queue again if you scroll away
+   before a cursor reaches it. */
+const order = new Map(items.map((el, i) => [el, i]));
+function visibleEnough(e){
+  return e.isIntersecting && (e.intersectionRatio >= 0.5 || e.intersectionRect.height >= innerHeight * 0.5);
+}
+function onSeen(entries){
+  for (const e of entries){
+    const el = e.target;
+    if (built.has(el)) continue;
+    const i = queue.indexOf(el);
+    if (visibleEnough(e)){ if (i < 0) queue.push(el); }
+    else if (i >= 0) queue.splice(i, 1);          // scrolled away before it was picked up
+  }
+  queue.sort((a, b) => order.get(a) - order.get(b)); // build top-to-bottom
+}
+
+function run(){
+  const g = ++gen; done = 0; queue = []; built = new Set();
+  layer.innerHTML = ''; scrollTo(0, 0); hideAll();
+  layer.style.height = document.documentElement.scrollHeight + 'px';
+  cursors = Array.from({length:AGENTS}, (_,i) => makeCursor(i));
+  cursors.forEach(c => agent(c, g));
+  observer?.disconnect();
+  observer = new IntersectionObserver(onSeen, { threshold: [0, 0.5, 1] });
+  items.forEach(el => observer.observe(el));
+  renderStatus();
+}
+
+function skip(){ gen++; queue = []; observer?.disconnect(); items.forEach(reveal); done = items.length; const clear = () => layer.querySelectorAll('.frame').forEach(f => f.remove()); clear(); setTimeout(clear, 800); cursors.forEach(c => c.busy = false); renderStatus(); }
+
+if (matchMedia('(prefers-reduced-motion: reduce)').matches){ items.forEach(reveal); }
+else run();
+</script>
+</body>
+</html>
