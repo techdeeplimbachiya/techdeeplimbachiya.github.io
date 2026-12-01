@@ -107,6 +107,8 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .proj .q{font-size:18px;margin-bottom:10px}
 .proj p{color:var(--muted);margin-bottom:16px}
 .proj .tags{margin-bottom:20px}
+.proj .links{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;font-weight:600}
+.proj .links a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:3px;text-underline-offset:3px}
 
 /* ---------- education ---------- */
 .edu{display:grid;grid-template-columns:1fr 1fr;gap:24px}
@@ -245,10 +247,37 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="wrap">
     <div class="eyebrow" b>Projects</div>
     <h2 b>Things I've built</h2>
-    <p class="sub" b>Solo projects from my degrees.</p>
+    <p class="sub" b>Solo projects, from AI tools to VR.</p>
 
     <div class="proj">
-      <div class="meta" b>01 · Jan – Mar 2024 · VR</div>
+      <div class="meta" b>01 · Nov 2026 · AI / ML</div>
+      <h3 b>TinyTune</h3>
+      <p class="q" b>Fine-tuning a small language model on a budget with LoRA.</p>
+      <ul class="pts" b>
+        <li>Fine-tuned DistilBERT for IMDb movie-review sentiment classification using LoRA adapters.</li>
+        <li>LoRA trains only a small set of added weights, so it fine-tunes fast without updating the full model.</li>
+        <li>Published the trained model on the Hugging Face Hub so anyone can load and test it.</li>
+      </ul>
+      <div class="tags" b><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">Hugging Face Transformers</span><span class="tag">PEFT / LoRA</span><span class="tag">DistilBERT</span></div>
+      <div class="links" b><a href="https://github.com/techdeeplimbachiya/tinytune" target="_blank">GitHub ↗</a><a href="https://huggingface.co/techdeepml/tinytune-distilbert-imdb" target="_blank">Model on Hugging Face ↗</a></div>
+    </div>
+
+    <div class="proj">
+      <div class="meta" b>02 · Nov 2026 · Developer tool</div>
+      <h3 b>Task Island</h3>
+      <p class="q" b>An iPhone-style Dynamic Island for the Windows desktop.</p>
+      <ul class="pts" b>
+        <li>Top-of-screen bar that shows the progress of background PowerShell and CMD tasks.</li>
+        <li>Tracks Claude Code runs and lets you answer its yes/no permission prompts from the bar, without switching windows.</li>
+        <li>Mirrors system notifications, runs as a native desktop app, works offline and starts at login.</li>
+        <li>Open source, so anyone can clone and install it.</li>
+      </ul>
+      <div class="tags" b><span class="tag">Windows</span><span class="tag">PowerShell</span><span class="tag">Desktop app</span><span class="tag">Claude Code</span></div>
+      <div class="links" b><a href="https://github.com/techdeeplimbachiya/task-island" target="_blank">GitHub ↗</a></div>
+    </div>
+
+    <div class="proj">
+      <div class="meta" b>03 · Jan – Mar 2024 · VR</div>
       <h3 b>Virtual Interior Design</h3>
       <p class="q" b>Walk through a 3D house in VR and redesign its interior.</p>
       <ul class="pts" b>
@@ -260,7 +289,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
 
     <div class="proj">
-      <div class="meta" b>02 · Jan 2023 – Apr 2024 · Web</div>
+      <div class="meta" b>04 · Jan 2023 – Apr 2024 · Web</div>
       <h3 b>E-Learning Website</h3>
       <p class="q" b>A course platform for students and instructors.</p>
       <ul class="pts" b>
